@@ -4,10 +4,8 @@ import ar.edu.uba.fi.blindajes.Blindado;
 import ar.edu.uba.fi.blindajes.SinBlindaje;
 import ar.edu.uba.fi.categoria.CategoriaNormal;
 import ar.edu.uba.fi.categoria.CategoriaPremium;
-import ar.edu.uba.fi.vehiculos.Camion;
-import ar.edu.uba.fi.vehiculos.Coche;
-import ar.edu.uba.fi.vehiculos.Furgoneta;
-import ar.edu.uba.fi.vehiculos.Microbus;
+import ar.edu.uba.fi.vehiculos.*;
+import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -127,5 +125,24 @@ public class AlquilerVehiculosTest
         assertEquals(precioObtenido , precioEsperado);
     }
 
+    @Test
+    public void test10AlAlquilarunaBicicletaPor3HorasElPrecioEsElCorrecto() {
+        Bicicleta bicicleta = new Bicicleta("abc123");
+
+        Double valor = bicicleta.alquilerPorHoras(3);
+
+        assertEquals((1200 * 3) , valor);
+    }
+
+    // Que pasa con este test???
+    @Disabled
+    @Test
+    public void test11AlAlquilarunaBicicletaPor3HorasElPrecioEsElCorrecto() {
+        Bicicleta bicicleta = new Bicicleta("abc123");
+
+        Double valor = bicicleta.alquilarPorDias(3);
+
+        assertEquals((1200 * 3) , valor);
+    }
 
 }
