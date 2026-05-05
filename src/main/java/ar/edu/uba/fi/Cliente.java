@@ -1,19 +1,17 @@
 package ar.edu.uba.fi;
 
-import ar.edu.uba.fi.vehiculos.Vehiculo;
-
 import java.util.ArrayList;
 
 public class Cliente {
     private final String nombre;
-    private ArrayList<Alquiler> alquileres = new ArrayList<Alquiler>();
+    private ArrayList<Alquiler> alquileres = new ArrayList<>();
 
     public Cliente(String nombre) {
         this.nombre = nombre;
     }
 
-    public void registrarAlquiler(Vehiculo vehiculo, int dias) {
-        alquileres.add(new Alquiler(vehiculo,dias));
+    public void registrarAlquiler(ProductosAgencia productosAgencia, int dias) {
+        alquileres.add(new Alquiler(productosAgencia,dias));
     }
 
     public Double calcularPrecioAlquileres() {
@@ -31,4 +29,5 @@ public class Cliente {
     private boolean tieneNombre(String unNombre) {
         return (unNombre == nombre);
     }
+
 }
