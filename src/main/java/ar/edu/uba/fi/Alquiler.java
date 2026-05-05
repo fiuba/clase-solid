@@ -16,4 +16,12 @@ public class Alquiler {
     public double calcularPrecio() {
         return vehiculo.alquilarPorDias(dias);
     }
+
+    public String nombreDelVehiculo() {
+        return vehiculo.getPatente();
+    }
+
+    public int dias() {
+        return dias;
+    }
 }

@@ -16,4 +16,8 @@ public abstract class Vehiculo {
     private boolean tieneMismaPatente(String patente){
         return (this.patente == patente);
     }
+
+    public String getPatente() {
+        return patente;
+    }
 }
