@@ -20,7 +20,7 @@ public class AlquilerVehiculosTest
 {
     @Test
     public void test01AlAlquilarUnAutoPor3DiasElPrecioEsElCorrecto() {
-        Coche coche = new Coche("abc123", 4, new CategoriaNormal(), "no blindado");
+        Coche coche = new Coche("abc123", 4, new CategoriaNormal(), new SinBlindaje());
 
         Double valor = coche.alquilarPorDias(3);
 
@@ -29,7 +29,7 @@ public class AlquilerVehiculosTest
 
     @Test
     public void test02AlAlquilarUnAutoPremiumPor3DiasElPrecioEsElCorrecto() {
-        Coche coche = new Coche("abc123", 4, new CategoriaPremium(), "no blindado");
+        Coche coche = new Coche("abc123", 4, new CategoriaPremium(), new SinBlindaje());
 
         Double valor = coche.alquilarPorDias(3);
 
@@ -38,7 +38,7 @@ public class AlquilerVehiculosTest
 
     @Test
     public void test03AlAlquilarUnAutoBlindadoPor3DiasElPrecioEsElCorrecto() {
-        Coche coche = new Coche("abc123", 4, new CategoriaNormal(), "blindado");
+        Coche coche = new Coche("abc123", 4, new CategoriaNormal(), new Blindado());
 
         Double valor = coche.alquilarPorDias(3);
 
