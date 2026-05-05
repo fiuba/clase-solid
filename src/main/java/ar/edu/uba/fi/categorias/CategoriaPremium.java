@@ -1,4 +1,4 @@
-package ar.edu.uba.fi.categoria;
+package ar.edu.uba.fi.categorias;
 
 public class CategoriaPremium implements Categoria {
     @Override

@@ -1,4 +1,4 @@
-package ar.edu.uba.fi.blindajes;
+package ar.edu.uba.fi.blindados;
 
 public class SinBlindaje implements Blindaje {
     @Override

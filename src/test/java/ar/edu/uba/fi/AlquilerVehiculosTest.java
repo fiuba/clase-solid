@@ -1,9 +1,10 @@
 package ar.edu.uba.fi;
 
-import ar.edu.uba.fi.blindajes.Blindado;
-import ar.edu.uba.fi.blindajes.SinBlindaje;
-import ar.edu.uba.fi.categoria.CategoriaNormal;
-import ar.edu.uba.fi.categoria.CategoriaPremium;
+import ar.edu.uba.fi.blindados.Blindado;
+import ar.edu.uba.fi.blindados.SinBlindaje;
+import ar.edu.uba.fi.categorias.CategoriaNormal;
+import ar.edu.uba.fi.categorias.CategoriaPremium;
+import ar.edu.uba.fi.excepciones.VehiculoYaRegistradoException;
 import ar.edu.uba.fi.vehiculos.Camion;
 import ar.edu.uba.fi.vehiculos.Coche;
 import ar.edu.uba.fi.vehiculos.Furgoneta;
@@ -127,5 +128,28 @@ public class AlquilerVehiculosTest
         assertEquals(precioObtenido , precioEsperado);
     }
 
+    @Test
+    public void test10AlPagarElSegundoAlquilerElPrecioDeLosAlquilerestotalesBajan() {
+        Agencia agencia = new Agencia();
+        Microbus microbus = new Microbus("abc123");
+        Cliente cliente = new Cliente("Diego");
 
+
+        agencia.registrarVehiculo(microbus);
+        agencia.registrarCliente(cliente);
+        agencia.registrarAlquiler(cliente, microbus, 3);
+        agencia.registrarAlquiler(cliente, microbus, 2);
+
+
+        Double precioEsperadoPre = Double.valueOf(8500);
+        Double precioObtenidoPrePago = cliente.calcularPrecioAlquileres();
+
+        cliente.pagarAlquiler(2);
+
+        Double precioEsperadoPost = Double.valueOf(5000);
+        Double precioObtenidoPostPago = cliente.calcularPrecioAlquileres();
+
+        assertEquals(precioEsperadoPre,precioObtenidoPrePago);
+        assertEquals(precioObtenidoPostPago , precioEsperadoPost);
+    }
 }
