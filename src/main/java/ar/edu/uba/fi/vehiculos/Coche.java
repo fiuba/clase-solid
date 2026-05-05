@@ -7,9 +7,9 @@ public class Coche extends Vehiculo {
 
     private final int plazas;
     private final Categoria categoria;
-    private final Blindaje blindaje;
+    private final String blindaje;
 
-    public Coche(String patente, int plazas, Categoria categoria, Blindaje blindaje) {
+    public Coche(String patente, int plazas, Categoria categoria, String blindaje) {
         super(patente);
         this.plazas = plazas;
         this.categoria = categoria;
@@ -17,6 +17,15 @@ public class Coche extends Vehiculo {
     }
 
     public Double alquilarPorDias(int dias) {
-        return blindaje.modificarPrecio((500 + categoria.precioPlazas(plazas)) * dias);
+        double precio = (500 + categoria.precioPlazas(plazas)) * dias;
+
+        if (blindaje == "blindado"){
+            return precio * 1.15;
+        }else if(blindaje == "no blindado"){
+            return precio;
+        }
+
+        throw new RuntimeException("Blindaje no conocido");
     }
 }
+
