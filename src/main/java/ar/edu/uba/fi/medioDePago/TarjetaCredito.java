@@ -1,8 +1,8 @@
-package ar.edu.uba.fi;
+package ar.edu.uba.fi.medioDePago;
 
 import ar.edu.uba.fi.excepciones.SaldoInsuficienteError;
 
-public class TarjetaCredito {
+public class TarjetaCredito implements MedioDePago {
     private String cbu;
     private int saldo;
 
