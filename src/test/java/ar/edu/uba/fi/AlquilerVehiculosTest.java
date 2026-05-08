@@ -4,6 +4,7 @@ import ar.edu.uba.fi.blindajes.Blindado;
 import ar.edu.uba.fi.blindajes.SinBlindaje;
 import ar.edu.uba.fi.categoria.CategoriaNormal;
 import ar.edu.uba.fi.categoria.CategoriaPremium;
+import ar.edu.uba.fi.excepciones.VehiculoYaRegistradoException;
 import ar.edu.uba.fi.vehiculos.Camion;
 import ar.edu.uba.fi.vehiculos.Coche;
 import ar.edu.uba.fi.vehiculos.Furgoneta;
