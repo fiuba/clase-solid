@@ -1,7 +1,10 @@
 package ar.edu.uba.fi;
 
+import ar.edu.uba.fi.blindaje.Blindado;
+import ar.edu.uba.fi.blindaje.NoBlindado;
 import ar.edu.uba.fi.categoria.CategoriaNormal;
 import ar.edu.uba.fi.categoria.CategoriaPremium;
+import ar.edu.uba.fi.excepciones.VehiculoYaRegistradoException;
 import ar.edu.uba.fi.vehiculos.Camion;
 import ar.edu.uba.fi.vehiculos.Coche;
 import ar.edu.uba.fi.vehiculos.Furgoneta;
@@ -18,7 +21,7 @@ public class AlquilerVehiculosTest
 {
     @Test
     public void test01AlAlquilarUnAutoPor3DiasElPrecioEsElCorrecto() {
-        Coche coche = new Coche("abc123", 4, new CategoriaNormal(), "no blindado");
+        Coche coche = new Coche("abc123", 4, new CategoriaNormal(), new NoBlindado());
 
         Double valor = coche.alquilarPorDias(3);
 
@@ -27,7 +30,7 @@ public class AlquilerVehiculosTest
 
     @Test
     public void test02AlAlquilarUnAutoPremiumPor3DiasElPrecioEsElCorrecto() {
-        Coche coche = new Coche("abc123", 4, new CategoriaPremium(), "no blindado");
+        Coche coche = new Coche("abc123", 4, new CategoriaPremium(), new NoBlindado());
 
         Double valor = coche.alquilarPorDias(3);
 
@@ -36,7 +39,7 @@ public class AlquilerVehiculosTest
 
     @Test
     public void test03AlAlquilarUnAutoBlindadoPor3DiasElPrecioEsElCorrecto() {
-        Coche coche = new Coche("abc123", 4, new CategoriaNormal(), "blindado");
+        Coche coche = new Coche("abc123", 4, new CategoriaNormal(), new Blindado());
 
         Double valor = coche.alquilarPorDias(3);
 
