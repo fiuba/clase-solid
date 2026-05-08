@@ -1,8 +1,10 @@
 package ar.edu.uba.fi.vehiculos;
 
+import ar.edu.uba.fi.Comprable;
+import ar.edu.uba.fi.Manejable;
 import ar.edu.uba.fi.ProductosAgencia;
 
-public abstract class Vehiculo implements ProductosAgencia {
+public abstract class Vehiculo implements ProductosAgencia, Manejable {
     protected String patente;
 
     public Vehiculo(String patente) {
@@ -20,13 +22,7 @@ public abstract class Vehiculo implements ProductosAgencia {
     }
 
     @Override
-    public Double comprar(){
-        throw new RuntimeException("No vendemos vehiculos, solo alquilamos");
-    }
-
-    @Override
     public Double manejar(){
         return 10*10*1.1;
     }
-
 }
