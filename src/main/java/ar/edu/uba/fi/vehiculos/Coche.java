@@ -1,5 +1,6 @@
 package ar.edu.uba.fi.vehiculos;
 
+import ar.edu.uba.fi.Tiempo;
 import ar.edu.uba.fi.blindajes.Blindaje;
 import ar.edu.uba.fi.categoria.Categoria;
 
@@ -16,7 +17,8 @@ public class Coche extends Vehiculo {
         this.blindaje = blindaje;
     }
 
-    public Double alquilarPorDias(int dias) {
-        return blindaje.modificarPrecio((500 + categoria.precioPlazas(plazas)) * dias);
+    @Override
+    public Double alquilar(Tiempo tiempo) {
+        return blindaje.modificarPrecio((500 + categoria.precioPlazas(plazas)) * tiempo.calcularDias());
     }
 }

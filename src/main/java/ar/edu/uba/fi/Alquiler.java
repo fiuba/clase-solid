@@ -6,14 +6,14 @@ public class Alquiler {
 
 
     private final Vehiculo vehiculo;
-    private final int dias;
+    private final Tiempo tiempo;
 
-    public Alquiler(Vehiculo vehiculo, int dias) {
+    public Alquiler(Vehiculo vehiculo, Tiempo tiempo) {
         this.vehiculo = vehiculo;
-        this.dias = dias;
+        this.tiempo = tiempo;
     }
 
     public double calcularPrecio() {
-        return vehiculo.alquilarPorDias(dias);
+        return vehiculo.alquilar(tiempo);
     }
 }

@@ -12,8 +12,8 @@ public class Cliente {
         this.nombre = nombre;
     }
 
-    public void registrarAlquiler(Vehiculo vehiculo, int dias) {
-        alquileres.add(new Alquiler(vehiculo,dias));
+    public void registrarAlquiler(Vehiculo vehiculo, Tiempo tiempo) {
+        alquileres.add(new Alquiler(vehiculo,tiempo));
     }
 
     public Double calcularPrecioAlquileres() {

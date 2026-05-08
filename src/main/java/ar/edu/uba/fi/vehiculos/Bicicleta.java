@@ -1,6 +1,7 @@
 package ar.edu.uba.fi.vehiculos;
 
-import ar.edu.uba.fi.BicicletaNoSeAlquilaPorDiasException;
+import ar.edu.uba.fi.Tiempo;
+import ar.edu.uba.fi.excepciones.BicicletaNoSeAlquilaPorDiasException;
 
 public class Bicicleta extends Vehiculo {
 
@@ -9,12 +10,7 @@ public class Bicicleta extends Vehiculo {
     }
 
     @Override
-    public Double alquilarPorDias(int dias) {
-        throw new BicicletaNoSeAlquilaPorDiasException();
-    }
-
-
-    public Double alquilerPorHoras(int horas) {
-        return (double) (horas * 1200);
+    public Double alquilar(Tiempo tiempo) {
+        return (double) (tiempo.calcularHoras() * 1200);
     }
 }

@@ -4,6 +4,7 @@ import ar.edu.uba.fi.blindajes.Blindado;
 import ar.edu.uba.fi.blindajes.SinBlindaje;
 import ar.edu.uba.fi.categoria.CategoriaNormal;
 import ar.edu.uba.fi.categoria.CategoriaPremium;
+import ar.edu.uba.fi.excepciones.VehiculoYaRegistradoException;
 import ar.edu.uba.fi.vehiculos.*;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
@@ -20,7 +21,7 @@ public class AlquilerVehiculosTest
     public void test01AlAlquilarUnAutoPor3DiasElPrecioEsElCorrecto() {
         Coche coche = new Coche("abc123", 4, new CategoriaNormal(), new SinBlindaje());
 
-        Double valor = coche.alquilarPorDias(3);
+        Double valor = coche.alquilar(new Tiempo(3, 0));
 
         assertEquals(( 500 + (4*100) ) * 3 , valor);
     }
@@ -29,7 +30,7 @@ public class AlquilerVehiculosTest
     public void test02AlAlquilarUnAutoPremiumPor3DiasElPrecioEsElCorrecto() {
         Coche coche = new Coche("abc123", 4, new CategoriaPremium(), new SinBlindaje());
 
-        Double valor = coche.alquilarPorDias(3);
+        Double valor = coche.alquilar(new Tiempo(3, 0));
 
         assertEquals(( 500 + (4*150) ) * 3 , valor);
     }
@@ -38,7 +39,7 @@ public class AlquilerVehiculosTest
     public void test03AlAlquilarUnAutoBlindadoPor3DiasElPrecioEsElCorrecto() {
         Coche coche = new Coche("abc123", 4, new CategoriaNormal(), new Blindado());
 
-        Double valor = coche.alquilarPorDias(3);
+        Double valor = coche.alquilar(new Tiempo(3, 0));
 
         assertEquals((( 500 + (4*100) ) * 3)*1.15 , valor);
     }
@@ -47,7 +48,7 @@ public class AlquilerVehiculosTest
     public void test04AlAlquilarUnCamionPor3DiasElPrecioEsElCorrecto() {
         Camion camion = new Camion("abc123");
 
-        Double valor = camion.alquilarPorDias(3);
+        Double valor = camion.alquilar(new Tiempo(3, 0));
 
         assertEquals(30000.0 , valor);
     }
@@ -56,7 +57,7 @@ public class AlquilerVehiculosTest
     public void test05AlAlquilarUnaFurgonetaPor3DiasElPrecioEsElCorrecto() {
         Furgoneta furgoneta = new Furgoneta("abc123", 3.2);
 
-        Double valor = furgoneta.alquilarPorDias(3);
+        Double valor = furgoneta.alquilar(new Tiempo(3, 0));
 
         assertEquals(((300* 3.2 ) + 500 )*3 , valor);
     }
@@ -65,7 +66,7 @@ public class AlquilerVehiculosTest
     public void test06AlAlquilarUnMicrobusPor3DiasElPrecioEsElCorrecto() {
         Microbus microbus = new Microbus("abc123");
 
-        Double valor = microbus.alquilarPorDias(3);
+        Double valor = microbus.alquilar(new Tiempo(3, 0));
 
         assertEquals((1500 * 3) + 500 , valor);
     }
@@ -90,8 +91,8 @@ public class AlquilerVehiculosTest
         agencia.registrarVehiculo(microbus);
         agencia.registrarVehiculo(camion);
         agencia.registrarCliente(cliente);
-        agencia.registrarAlquiler(cliente, microbus, 3);
-        agencia.registrarAlquiler(cliente, camion, 3);
+        agencia.registrarAlquiler(cliente, microbus, new Tiempo(3, 0));
+        agencia.registrarAlquiler(cliente, camion, new Tiempo(3, 0));
 
         Double precioEsperado = Double.valueOf((1500*3) + 500 + 30000);
 
@@ -112,11 +113,11 @@ public class AlquilerVehiculosTest
         agencia.registrarVehiculo(camion);
         agencia.registrarCliente(cliente);
         agencia.registrarCliente(cliente2);
-        agencia.registrarAlquiler(cliente, microbus, 3);
-        agencia.registrarAlquiler(cliente, camion, 3);
-        agencia.registrarAlquiler(cliente2, microbus, 3);
-        agencia.registrarAlquiler(cliente2, camion, 3);
-        agencia.registrarAlquiler(cliente2, camion, 3);
+        agencia.registrarAlquiler(cliente, microbus, new Tiempo(3, 0));
+        agencia.registrarAlquiler(cliente, camion, new Tiempo(3, 0));
+        agencia.registrarAlquiler(cliente2, microbus, new Tiempo(3, 0));
+        agencia.registrarAlquiler(cliente2, camion, new Tiempo(3, 0));
+        agencia.registrarAlquiler(cliente2, camion, new Tiempo(3, 0));
 
         Double precioEsperado = Double.valueOf((((1500*3) + 500 + 30000) * 2) + 30000);
 
@@ -129,20 +130,8 @@ public class AlquilerVehiculosTest
     public void test10AlAlquilarunaBicicletaPor3HorasElPrecioEsElCorrecto() {
         Bicicleta bicicleta = new Bicicleta("abc123");
 
-        Double valor = bicicleta.alquilerPorHoras(3);
+        Double valor = bicicleta.alquilar(new Tiempo(0, 3));
 
         assertEquals((1200 * 3) , valor);
     }
-
-    // Que pasa con este test???
-    @Disabled
-    @Test
-    public void test11AlAlquilarunaBicicletaPor3HorasElPrecioEsElCorrecto() {
-        Bicicleta bicicleta = new Bicicleta("abc123");
-
-        Double valor = bicicleta.alquilarPorDias(3);
-
-        assertEquals((1200 * 3) , valor);
-    }
-
 }
